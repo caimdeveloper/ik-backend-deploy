@@ -93,17 +93,52 @@ main > .container-fluid,
   box-shadow: var(--ik-shadow) !important;
   border-radius: 0 var(--ik-radius) var(--ik-radius) 0 !important;
   backdrop-filter: blur(6px);
+  /* Полная высота + колонка, чтобы меню могло скроллиться внутри */
+  height: calc(100vh - 2rem) !important;
+  max-height: calc(100vh - 2rem) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  overflow: hidden;
 }
-.sidenav .navbar-brand { padding: 1.2rem 1rem .8rem; }
+/* Шапка сайдбара не сжимается */
+.sidenav .sidenav-header { flex: 0 0 auto; }
+.sidenav > hr { flex: 0 0 auto; }
+/* Список разделов — собственный вертикальный скролл (все разделы помещаются) */
+.sidenav .navbar-collapse,
+#sidenav-collapse-main {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+.sidenav .navbar-nav { width: 100%; }
+.sidenav .navbar-brand {
+  padding: 1.1rem 1rem .7rem;
+  white-space: normal;
+  align-items: center;
+}
 .sidenav .nav-link {
-  margin: 2px 12px;
+  margin: 2px 10px;
+  padding: .55rem .7rem;
   border-radius: 12px !important;
   font-weight: 500;
   color: var(--ik-ink) !important;
+  display: flex;
+  align-items: center;
+  overflow: visible;
+  white-space: normal;            /* перенос длинных подписей */
+}
+.sidenav .nav-link .icon { flex: 0 0 auto; }   /* иконка не сжимается и не режется */
+.sidenav .nav-link-text {
+  white-space: normal !important;
+  line-height: 1.15;
+  word-break: break-word;
+  font-size: .82rem;
 }
 .sidenav .nav-link:hover {
   background: var(--ik-gradient-soft) !important;
-  transform: translateX(3px);
+  /* translateX убран — он подрезал иконки */
 }
 /* Активный пункт — брендовый «пилюль» */
 .sidenav .nav-link.active {
@@ -115,8 +150,9 @@ main > .container-fluid,
 .sidenav .nav-link.active span { color: #fff !important; }
 .sidenav .nav-link.active .icon { background: rgba(255,255,255,.25) !important; }
 /* Заголовки секций меню */
-.sidenav .navbar-nav > .nav-item .nav-link[data-bs-toggle="collapse"] {
-  font-weight: 700;
+.sidenav .navbar-nav h6 {
+  white-space: normal;
+  word-break: break-word;
 }
 
 /* =========================================================================
@@ -260,13 +296,20 @@ a:hover { color: var(--ik-3); }
    ========================================================================= */
 @media (max-width: 1199.98px) {
   .navbar-main { margin: 1rem .5rem 0 !important; }
+  /* На планшете/телефоне сайдбар — на всю высоту экрана, без боковых отступов */
+  .sidenav {
+    height: 100vh !important;
+    max-height: 100vh !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
 }
 @media (max-width: 767.98px) {
   .card { border-radius: 14px !important; }
   fieldset.module { padding: 1rem; }
   .navbar-main { padding: .4rem .6rem !important; }
   h3, .h3 { font-size: 1.35rem; }
-  .sidenav { border-radius: 0 !important; }
+  .sidenav .nav-link-text { font-size: .9rem; }   /* крупнее на телефоне */
 }
 @media (max-width: 575.98px) {
   main .container-fluid { padding-left: .75rem; padding-right: .75rem; }
