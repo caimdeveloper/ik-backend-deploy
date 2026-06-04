@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  {% include "includes/head.html" %}
+  {% block extrastyle %}{% endblock extrastyle %}
+</head>
+
+<body class="bg-gray-100">
+
+  {% block content %}{% endblock content %}
+
+  <footer class="footer py-4">
+    <div class="container">
+      <p class="mb-0 text-center text-sm text-secondary">
+        &copy; {% now "Y" %} Иссык-Кульская областная государственная администрация · Панель управления
+      </p>
+    </div>
+  </footer>
+
+  {% include "includes/scripts.html" %}
+  {% block extra_js %}{% endblock extra_js %}
+
+</body>
+
+</html>

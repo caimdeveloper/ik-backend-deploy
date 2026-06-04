@@ -1,0 +1,70 @@
+{% extends "layouts/base-auth.html" %}
+{% load i18n static admin_soft %}
+
+{% block content %}
+  <main class="main-content mt-0">
+    <section>
+      <div class="page-header min-vh-100 d-flex align-items-center">
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-xl-4 col-lg-5 col-md-7 d-flex flex-column mx-auto">
+              <div class="card shadow-lg border-0">
+                <div class="card-header text-center bg-transparent pt-4 pb-0">
+                  <div class="d-inline-flex align-items-center justify-content-center text-white font-weight-bold mb-3"
+                       style="width:60px;height:60px;border-radius:18px;font-size:1.4rem;
+                              background:var(--ik-gradient,linear-gradient(135deg,#06b6d4,#2563eb));
+                              box-shadow:0 12px 28px -10px rgba(37,99,235,.7);">ИК</div>
+                  <h4 class="font-weight-bolder mb-1">Иссык-Куль</h4>
+                  <p class="mb-0 text-sm text-secondary">Вход в панель управления</p>
+                </div>
+                <div class="card-body">
+                  <form role="form" method="post">
+                    {% csrf_token %}
+
+                    <label class="form-label">Имя пользователя</label>
+                    <div class="mb-3">
+                      <input type="text" class="form-control"
+                             name="{{ form.username.name }}"
+                             id="{{ form.username.id_for_label }}"
+                             placeholder="Введите имя пользователя" autofocus required>
+                    </div>
+
+                    <label class="form-label">Пароль</label>
+                    <div class="mb-3">
+                      <input type="password" class="form-control"
+                             name="{{ form.password.name }}"
+                             id="{{ form.password.id_for_label }}"
+                             placeholder="Введите пароль" required>
+                    </div>
+
+                    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+
+                    <div class="text-center">
+                      <button type="submit" class="btn bg-gradient-info w-100 mt-3 mb-0">Войти</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock content %}
+
+{% block extra_js %}
+<script type="application/javascript">
+  {% if form.errors and not form.non_field_errors %}
+      notification.warning("Проверьте правильность введённых данных.", 'top', 'right');
+  {% endif %}
+  {% if form.non_field_errors %}
+      {% for error in form.non_field_errors %}
+          notification.warning("{{ error|clean_text }}", 'top', 'right');
+      {% endfor %}
+  {% endif %}
+  {% if user.is_authenticated %}
+      notification.warning("Вы вошли как {{ username }}, но у этой учётной записи нет доступа к панели. Войдите под другой учётной записью.", 'top', 'right');
+  {% endif %}
+</script>
+{% endblock extra_js %}

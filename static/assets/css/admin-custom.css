@@ -1,0 +1,279 @@
+/* =========================================================================
+   Иссык-Куль — кастомная тема админ-панели
+   Накладывается ПОВЕРХ soft-ui-dashboard.css (грузится последней).
+   Цель: современно, плавно, адаптивно, индивидуально. Ничего не ломает —
+   только переопределяет визуальные стили существующих компонентов.
+   ========================================================================= */
+
+:root {
+  /* Фирменная палитра — вода Иссык-Куля: бирюза → глубокая лазурь */
+  --ik-1: #06b6d4;            /* бирюза */
+  --ik-2: #2563eb;            /* лазурь */
+  --ik-3: #0e7490;            /* глубокая вода */
+  --ik-gradient: linear-gradient(135deg, var(--ik-1) 0%, var(--ik-2) 100%);
+  --ik-gradient-soft: linear-gradient(135deg, rgba(6,182,212,.12) 0%, rgba(37,99,235,.12) 100%);
+  --ik-ink: #1f2a44;          /* основной текст */
+  --ik-muted: #67748e;
+  --ik-bg: #f4f7fb;           /* фон страницы */
+  --ik-card: #ffffff;
+  --ik-radius: 1rem;
+  --ik-shadow: 0 8px 26px -12px rgba(20, 50, 90, .25);
+  --ik-shadow-lg: 0 18px 50px -18px rgba(20, 50, 90, .35);
+  --ik-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* --- Плавность всего интерфейса --- */
+a, button, .btn, .nav-link, .card, .badge, input, select, textarea,
+.dropdown-item, .sidenav .nav-link, tr, .icon {
+  transition: color .25s var(--ik-ease),
+              background-color .25s var(--ik-ease),
+              box-shadow .3s var(--ik-ease),
+              transform .25s var(--ik-ease),
+              border-color .25s var(--ik-ease) !important;
+}
+
+/* --- Фон + базовая типографика --- */
+body.g-sidenav-show,
+body {
+  background: var(--ik-bg) !important;
+}
+.main-content { background: transparent !important; }
+
+/* Мягкое появление контента */
+@keyframes ikFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+main .container-fluid,
+main > .container-fluid,
+.main-content .container-fluid {
+  animation: ikFadeUp .5s var(--ik-ease) both;
+}
+
+/* =========================================================================
+   Брендовые градиенты (перекрашиваем стандартные «primary»)
+   ========================================================================= */
+.bg-gradient-primary,
+.bg-gradient-info,
+.btn.bg-gradient-info,
+.btn.bg-gradient-primary {
+  background-image: var(--ik-gradient) !important;
+}
+.text-gradient.text-info,
+.text-gradient.text-primary {
+  background-image: var(--ik-gradient) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* =========================================================================
+   Карточки
+   ========================================================================= */
+.card {
+  border: 1px solid rgba(20, 50, 90, .05) !important;
+  border-radius: var(--ik-radius) !important;
+  box-shadow: var(--ik-shadow) !important;
+  background: var(--ik-card);
+}
+/* Подъём карточек-показателей на дашборде при наведении */
+.main-content .card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ik-shadow-lg) !important;
+}
+/* Иконки-плашки в карточках */
+.icon.icon-shape {
+  border-radius: 14px !important;
+  box-shadow: 0 6px 16px -6px rgba(37, 99, 235, .5) !important;
+}
+
+/* =========================================================================
+   Сайдбар
+   ========================================================================= */
+.sidenav {
+  box-shadow: var(--ik-shadow) !important;
+  border-radius: 0 var(--ik-radius) var(--ik-radius) 0 !important;
+  backdrop-filter: blur(6px);
+}
+.sidenav .navbar-brand { padding: 1.2rem 1rem .8rem; }
+.sidenav .nav-link {
+  margin: 2px 12px;
+  border-radius: 12px !important;
+  font-weight: 500;
+  color: var(--ik-ink) !important;
+}
+.sidenav .nav-link:hover {
+  background: var(--ik-gradient-soft) !important;
+  transform: translateX(3px);
+}
+/* Активный пункт — брендовый «пилюль» */
+.sidenav .nav-link.active {
+  background: var(--ik-gradient) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 20px -8px rgba(37, 99, 235, .7) !important;
+}
+.sidenav .nav-link.active .nav-link-text,
+.sidenav .nav-link.active span { color: #fff !important; }
+.sidenav .nav-link.active .icon { background: rgba(255,255,255,.25) !important; }
+/* Заголовки секций меню */
+.sidenav .navbar-nav > .nav-item .nav-link[data-bs-toggle="collapse"] {
+  font-weight: 700;
+}
+
+/* =========================================================================
+   Верхняя панель
+   ========================================================================= */
+.navbar-main {
+  background: rgba(255, 255, 255, .7) !important;
+  backdrop-filter: saturate(180%) blur(12px);
+  box-shadow: var(--ik-shadow) !important;
+  border-radius: var(--ik-radius) !important;
+  margin-top: 1rem !important;
+}
+.navbar-main .breadcrumb-item a,
+.navbar-main h6 { color: var(--ik-ink) !important; }
+
+/* =========================================================================
+   Кнопки
+   ========================================================================= */
+.btn {
+  border-radius: 12px !important;
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.bg-gradient-info:hover,
+.btn.bg-gradient-primary:hover {
+  box-shadow: 0 12px 26px -10px rgba(37, 99, 235, .65) !important;
+}
+.btn-primary {
+  background: var(--ik-gradient) !important;
+  border: none !important;
+}
+
+/* =========================================================================
+   Формы (страницы редактирования)
+   ========================================================================= */
+.form-control,
+.form-select,
+textarea,
+select,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="url"],
+input[type="date"],
+input[type="datetime-local"] {
+  border-radius: 12px !important;
+  border: 1px solid #e3e9f2 !important;
+  padding: .6rem .9rem !important;
+  background-color: #fbfdff !important;
+}
+.form-control:focus,
+.form-select:focus,
+textarea:focus,
+input:focus {
+  border-color: var(--ik-1) !important;
+  box-shadow: 0 0 0 4px rgba(6, 182, 212, .15) !important;
+  background-color: #fff !important;
+}
+fieldset.module {
+  background: var(--ik-card);
+  border: 1px solid rgba(20, 50, 90, .06);
+  border-radius: var(--ik-radius);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--ik-shadow);
+}
+fieldset.module > h5.title,
+fieldset.module > .title {
+  font-weight: 700;
+  color: var(--ik-ink);
+  border-bottom: 2px solid;
+  border-image: var(--ik-gradient) 1;
+  padding-bottom: .5rem;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+/* Сворачиваемые секции переводов (безопасно: по умолчанию развёрнуты,
+   сворачивает JS; если JS не сработает — поля остаются видимыми). */
+fieldset.ik-collapsible > h5.title {
+  cursor: pointer;
+  user-select: none;
+}
+fieldset.ik-collapsible > h5.title::after {
+  content: "▾";
+  float: right;
+  opacity: .5;
+  transition: transform .25s var(--ik-ease);
+}
+fieldset.ik-collapsible.ik-collapsed > .row { display: none; }
+fieldset.ik-collapsible.ik-collapsed > h5.title::after { transform: rotate(-90deg); }
+label { font-weight: 600; color: var(--ik-ink); font-size: .82rem; }
+
+/* =========================================================================
+   Таблицы-списки
+   ========================================================================= */
+.table thead th {
+  text-transform: uppercase;
+  font-size: .68rem;
+  letter-spacing: .5px;
+  color: var(--ik-muted) !important;
+  border-bottom: 2px solid #eef2f8 !important;
+}
+.table tbody tr {
+  border-radius: 12px;
+}
+.table tbody tr:hover {
+  background: var(--ik-gradient-soft) !important;
+}
+.table tbody td, .table tbody th { vertical-align: middle; }
+.table img { box-shadow: var(--ik-shadow); }
+
+/* Бейджи статуса */
+.badge { border-radius: 8px; font-weight: 600; }
+
+/* =========================================================================
+   Пагинация / ссылки
+   ========================================================================= */
+.pagination .page-link { border-radius: 10px !important; margin: 0 2px; }
+.pagination .active .page-link {
+  background: var(--ik-gradient) !important;
+  border: none !important;
+}
+a { color: var(--ik-2); }
+a:hover { color: var(--ik-3); }
+
+/* =========================================================================
+   Кастомный скроллбар
+   ========================================================================= */
+* { scrollbar-width: thin; scrollbar-color: #c3d2e8 transparent; }
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--ik-1), var(--ik-2));
+  border-radius: 10px;
+}
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* =========================================================================
+   Адаптивность
+   ========================================================================= */
+@media (max-width: 1199.98px) {
+  .navbar-main { margin: 1rem .5rem 0 !important; }
+}
+@media (max-width: 767.98px) {
+  .card { border-radius: 14px !important; }
+  fieldset.module { padding: 1rem; }
+  .navbar-main { padding: .4rem .6rem !important; }
+  h3, .h3 { font-size: 1.35rem; }
+  .sidenav { border-radius: 0 !important; }
+}
+@media (max-width: 575.98px) {
+  main .container-fluid { padding-left: .75rem; padding-right: .75rem; }
+  .table thead th { font-size: .6rem; }
+}
+
+/* Уважение к пользователям, отключившим анимации */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

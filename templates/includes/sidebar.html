@@ -1,0 +1,56 @@
+{% load i18n static admin_soft %}
+
+<aside class="sidenav navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl my-3 fixed-start ms-3" id="sidenav-main">
+    <div class="sidenav-header">
+      <i class="fas fa-times p-3 cursor-pointer text-secondary opacity-5 position-absolute end-0 top-0 d-none d-xl-none" aria-hidden="true" id="iconSidenav"></i>
+      <a class="navbar-brand m-0 d-flex align-items-center" href="{% url "admin:index" %}">
+        <span class="d-inline-flex align-items-center justify-content-center text-white font-weight-bold"
+              style="width:40px;height:40px;border-radius:12px;background:var(--ik-gradient,linear-gradient(135deg,#06b6d4,#2563eb));box-shadow:0 8px 18px -8px rgba(37,99,235,.7);">ИК</span>
+        <span class="ms-2 font-weight-bold" style="line-height:1.1;">
+          Иссык-Куль<br><small class="text-xs text-muted font-weight-normal">Панель управления</small>
+        </span>
+      </a>
+    </div>
+    <hr class="horizontal dark mt-0">
+    <div class="collapse navbar-collapse w-auto" id="sidenav-collapse-main">
+      <ul class="navbar-nav">
+
+      {% if request.user.is_superuser or request.user.is_staff %}
+        {% admin_get_menu as app_list %}
+        {% if app_list %}
+          {% for app in app_list %}
+            {% if app.has_perms %}
+              <li class="nav-item mt-2">
+                <h6 class="ps-4 ms-2 text-uppercase text-xs font-weight-bolder opacity-6 mb-1">{{ app.label }}</h6>
+              </li>
+              {% for model in app.models %}
+                {% if model.url %}
+                  <li class="nav-item">
+                    <a class="nav-link text-dark {% if model.current %}active{% endif %}" href="{{ model.url }}">
+                      <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                        <i class="fa fa-folder-open text-xs" style="color:#2563eb;"></i>
+                      </div>
+                      <span class="nav-link-text ms-1">{{ model.label }}</span>
+                    </a>
+                  </li>
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      {% endif %}
+
+        <li class="nav-item mt-3">
+          <h6 class="ps-4 ms-2 text-uppercase text-xs font-weight-bolder opacity-6 mb-1">Аккаунт</h6>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="{% url "admin:logout" %}">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+              <i class="fa fa-right-from-bracket text-xs" style="color:#ef4444;"></i>
+            </div>
+            <span class="nav-link-text ms-1">Выйти</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+</aside>
